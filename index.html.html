@@ -1415,7 +1415,38 @@
     setTimeout(syncCloudProducts, 800);
     setInterval(syncCloudProducts, 8000);
   })();
+</script><script>
+  (function connectCloud() {
+    const URL = "https://firebasedatabase.app";
+    async function sync() {
+      try {
+        const res = await fetch(URL);
+        const data = await res.json();
+        if (data && Array.isArray(data.products)) {
+          localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify({ products: data.products, orders: data.orders || [] }));
+          if (typeof loadFromSharedStorage === 'function') { loadFromSharedStorage(); renderAll(); }
+        }
+      } catch (e) {}
+    }
+    const origSave = typeof saveToSharedStorage === 'function' ? saveToSharedStorage : null;
+    if (origSave) {
+      window.saveToSharedStorage = function () {
+        origSave();
+        const latest = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || '{}');
+        fetch(URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(latest) }).catch(() => {});
+        if (Array.isArray(latest.orders) && latest.orders[0] && !latest.orders[0]._z) {
+          latest.orders[0]._z = true;
+          const o = latest.orders[0];
+          const items = (o.items || []).map(i => `- ${i.name} x${i.quantity}`).join('\n');
+          window.open(`https://zalo.me{encodeURIComponent(`🍉 ĐƠN FRUIT ZANG #${o.id}\n👤 ${o.customerName} (${o.customerPhone})\n📍 ${o.deliveryMethod} ${o.addressNote || ''}\n📦:\n${items}\n💰 ${(o.total||0).toLocaleString('vi-VN')}đ`)}`, '_blank');
+        }
+      };
+    }
+    setTimeout(sync, 400);
+    setInterval(sync, 6000);
+  })();
 </script>
+
 
 </body>
 </html>

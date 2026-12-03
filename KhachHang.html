@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Zang — App Khách Hàng | Hộp 500ml Cắt Sẵn & Trái Cây Tươi</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-up { animation: fadeSlideUp 0.24s ease-out forwards; }
+    @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .animate-slide-right { animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-green-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-emerald-200 select-none">
+            <span class="text-2xl">🍉</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Fruit Zang</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Hộp 500ml &amp; Trái Tươi
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Cắt tươi mỗi ngày • Giao lạnh nhanh • Zalo: 0965.140.090</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            onclick="refreshSharedDataWithToast()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition cursor-pointer"
+          >
+            <span>🔄</span>
+            <span>Cập nhật trạng thái</span>
+          </button>
+
+          <button
+            onclick="openCartDrawer()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-100 transition active:scale-95 cursor-pointer"
+          >
+            <span>🛒</span>
+            <span>Giỏ hàng</span>
+            <span id="headerCartBadge" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <section class="rounded-3xl bg-gradient-to-r from-emerald-600 via-green-600 to-amber-500 text-white p-6 sm:p-8 shadow-lg shadow-emerald-100">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-xs">
+            <span>🥭</span>
+            <span>Chuẩn hộp 500ml mát lạnh • Chọn lọc từ vườn tươi ngon</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Tươi Ngon Từng Miếng Cắt Cùng Fruit Zang
+          </h1>
+          <p class="text-sm sm:text-base text-emerald-50 leading-relaxed">
+            Đặt ngay hộp trái cây cắt sẵn 500ml giòn mát, trái cây tươi tuyển chọn hoặc combo mix đầy màu sắc cho bữa phụ lành mạnh mỗi ngày.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-96 space-y-2">
+          <label for="searchInput" class="block text-xs font-bold text-white/95">Tìm kiếm nhanh</label>
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              oninput="handleSearchChange(this.value)"
+              placeholder="Tìm xoài keo, ổi hồng, dưa hấu, mix 500ml..."
+              class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium shadow-md focus:outline-none focus:ring-4 focus:ring-amber-300"
+            />
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-3 text-slate-400 hover:text-slate-700 p-0.5 rounded-full cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar"></div>
+      <p id="productCountLabel" class="text-xs sm:text-sm font-semibold text-slate-500 shrink-0"></p>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8">
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+        <div id="emptyProductState" class="hidden rounded-3xl bg-white border border-slate-200 p-10 text-center space-y-3">
+          <div class="text-4xl">🍍</div>
+          <h3 class="text-base font-bold text-slate-800">Không tìm thấy sản phẩm phù hợp</h3>
+          <p class="text-sm text-slate-500">Thử tìm tên trái cây khác hoặc chuyển về danh mục "Tất cả".</p>
+          <button onclick="resetFilters()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer">
+            Xem tất cả sản phẩm
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        <div class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-gradient-to-r from-emerald-50 to-amber-50 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🛒</span>
+              <h2 class="text-base font-extrabold text-slate-900">Giỏ hàng của bạn</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="inlineCartBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-600 text-white">0 món</span>
+              <button onclick="openCartDrawer()" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">Ngăn trượt ⤢</button>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <div id="inlineCartList" class="space-y-2.5 max-h-60 overflow-y-auto custom-scrollbar pr-1"></div>
+
+            <div id="orderSuccessBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">🎉 Đặt hàng thành công!</span>
+                <span id="lastOrderCode" class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-emerald-600 text-white">#FZ1001</span>
+              </div>
+              <p id="lastOrderMessage" class="text-xs text-emerald-900 leading-relaxed"></p>
+              <a id="lastOrderZaloLink" href="#" target="_blank" class="inline-block w-full text-center py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">
+                💬 Gửi xác nhận đơn qua Zalo (0965.140.090)
+              </a>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600">
+                <span>Tạm tính</span>
+                <span id="inlineSubtotal" class="font-bold text-slate-900">0 ₫</span>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600">
+                <span>Phương thức nhận hàng</span>
+                <span id="inlineFulfillmentText" class="font-bold text-emerald-700">Giao tận nơi</span>
+              </div>
